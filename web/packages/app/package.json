@@ -50,6 +50,7 @@
     "@testing-library/user-event": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
     "jsdom": "catalog:",
     "msw": "catalog:",
     "react": "catalog:",

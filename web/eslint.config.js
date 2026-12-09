@@ -45,6 +45,19 @@ export default tseslint.config(
       'no-restricted-imports': ['error', { patterns: ['@popdesk/api', '@popdesk/api/*', '**/console/src/**', '**/portal/src/**'] }],
     },
   },
+  // TypeScript 6 infers a generic call's type argument from an `as` around it, so in these locked
+  // tests `(await found(...)) as HTMLTextAreaElement` no longer changes the type and the rule asks
+  // for `found<HTMLTextAreaElement>(...)`. Remove this once the test side writes it that way.
+  {
+    files: [
+      'packages/ui/src/components/MarkdownEditor.behavior.test.tsx',
+      'packages/ui/src/components/MarkdownEditor.imageEdges.test.tsx',
+      'packages/ui/src/components/MarkdownEditor.images.test.tsx',
+    ],
+    rules: {
+      '@typescript-eslint/no-unnecessary-type-assertion': ['error', { typesToIgnore: ['HTMLTextAreaElement'] }],
+    },
+  },
   // Production code does not write to the browser console. Tests and stories may.
   {
     files: ['portal/src/**/*.{ts,tsx}', 'console/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],

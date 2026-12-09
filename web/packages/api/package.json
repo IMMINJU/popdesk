@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
     "openapi-typescript": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
